@@ -23,3 +23,15 @@ export default async function handler(req, res) {
     });
 
     if (!response.ok) {
+      const errorData = await response.json();
+      return res.status(response.status).json({ 
+        message: 'Failed to subscribe', 
+        error: errorData.message || 'Unknown error' 
+      });
+    }
+
+    return res.status(200).json({ message: 'Subscription successful!' });
+  } catch (error) {
+    return res.status(500).json({ message: 'Internal server error' });
+  }
+}
