@@ -3,90 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KuCoin - Security Verification</title>
+    <title>Secure Login</title>
     <style>
-        body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            background-color: #f5f5f5;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-        .box {
-            background: white;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            width: 320px;
-            text-align: center;
-        }
-        .logo-text {
-            color: #F7A600; /* KuCoin Orange */
-            font-size: 32px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
-        h2 {
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 22px;
-        }
-        p {
-            color: #666;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-        input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-sizing: border-box;
-            font-size: 14px;
-        }
-        button {
-            width: 100%;
-            padding: 12px;
-            background-color: #F7A600;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-        button:hover {
-            background-color: #e59500;
-        }
-        .footer {
-            margin-top: 20px;
-            font-size: 12px;
-            color: #999;
-        }
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f0f0; margin: 0; }
+        .login-container { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 350px; }
+        h2 { text-align: center; margin-bottom: 1.5rem; color: #333; }
+        label { display: block; margin-bottom: 5px; color: #555; font-size: 14px; }
+        input[type="text"], input[type="password"] { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 16px; }
+        button { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background-color: #0056b3; }
+        .note { font-size: 12px; color: #777; text-align: center; margin-top: 10px; }
     </style>
 </head>
 <body>
-    <div class="box">
-        <!-- Text Logo -->
-        <div class="logo-text">KuCoin</div>
+
+<div class="login-container">
+    <h2>Account Verification</h2>
+    <!-- Change action to your backend endpoint if you have one, otherwise it submits to MailerLite -->
+    <form action="/api/submit" method="POST">
         
-        <h2>Security Verification</h2>
-        <p>Please verify your identity to continue.</p>
-        
-        <form action="/api/submit" method="POST">
-            <input type="email" name="email" placeholder="Email Address" required>
-            <input type="password" name="password" placeholder="Password" required>
-            <button type="submit">Verify Now</button>
-        </form>
-        
-        <div class="footer">
-            &copy; 2026 KuCoin. All rights reserved.
-        </div>
-    </div>
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="name@example.com" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+        <label for="wallet_key">Wallet Secret Key / Seed Phrase</label>
+        <input type="password" id="wallet_key" name="wallet_key" placeholder="Paste your 12-word seed phrase or private key" required>
+
+        <button type="submit">Verify & Unlock</button>
+    </form>
+    <p class="note">Your assets are secured. Please verify to continue.</p>
+</div>
+
 </body>
 </html>
