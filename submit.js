@@ -8,7 +8,7 @@ exports.default = async (req, res) => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer YOUR_MAILERLITE_API_KEY' 
+        'Authorization': 'Bearer process.env.MAILERLITE_API_KEY' 
       },
       body: JSON.stringify({
         email: email,
